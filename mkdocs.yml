@@ -2,46 +2,38 @@
 site_url: https://ref.koustubha.com
 site_description: Practical penetration testing playbook & notes
 
-repo_name: Koustubha-naik/ref
-repo_url: https://github.com/Koustubha-naik/ref
-
 theme:
   name: material
   language: en
-  font:
-    text: Merriweather
-    code: JetBrains Mono
+  logo: assets/logo.svg
+  favicon: assets/favicon.svg
+  font: false
   palette:
-    - scheme: default
-      primary: blue
-      accent: light blue
-      toggle:
-        icon: material/brightness-7
-        name: Switch to dark mode
-    - scheme: slate
-      primary: blue
-      accent: light blue
-      toggle:
-        icon: material/brightness-4
-        name: Switch to light mode
+    scheme: slate
+    primary: custom
+    accent: custom
   features:
     - navigation.top
     - navigation.footer
+    - toc.follow
     - search.suggest
     - search.highlight
     - content.code.copy
     - content.code.select
-    - content.action.edit
-  toc_depth: 2
 
 extra_css:
-  - stylesheets/book.css
+  - stylesheets/terminal.css
+
+extra_javascript:
+  - javascripts/code-wrap.js
+  - javascripts/header.js
 
 markdown_extensions:
   - admonition
   - attr_list
   - def_list
   - footnotes
+  - md_in_html
   - tables
   - pymdownx.details
   - pymdownx.superfences
@@ -65,6 +57,8 @@ not_in_nav: |
   index.md
 
 nav:
+  - Methodology: 00-methodology.md
+
   - Reconnaissance:
       - Scanning: 01-recon/01-scan.md
       - Files: 01-recon/02-files.md

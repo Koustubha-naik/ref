@@ -1,0 +1,274 @@
+/* ============================================================
+   AMOLED terminal: pure black, one typeface, one accent
+   ============================================================ */
+
+/* ---------- Font: stored locally, licence in assets/fonts/OFL.txt ---------- */
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../assets/fonts/JetBrainsMono.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../assets/fonts/JetBrainsMono-Italic.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --md-text-font: "JetBrains Mono";
+  --md-code-font: "JetBrains Mono";
+}
+
+/* ---------- Colours ---------- */
+[data-md-color-scheme] {
+  --bg: #000000;
+  --text: #c8c8c8;
+  --bright: #f2f2f2;
+  --dim: #7d7d7d;
+  --line: #222222;
+  --accent: #ff4d4d;
+  --accent-soft: #d9aaa5;
+  --accent-dark: #1f0c0c;
+
+  color-scheme: dark;
+  --md-default-bg-color: var(--bg);
+  --md-default-fg-color: var(--text);
+  --md-default-fg-color--light: var(--dim);
+  --md-default-fg-color--lighter: var(--dim);
+  --md-default-fg-color--lightest: var(--line);
+  --md-primary-fg-color: var(--bg);
+  --md-primary-bg-color: var(--bright);
+  --md-primary-bg-color--light: var(--dim);
+  --md-accent-fg-color: var(--accent);
+  --md-accent-fg-color--transparent: var(--accent-dark);
+  --md-accent-bg-color: var(--bg);
+  --md-typeset-color: var(--text);
+  --md-typeset-a-color: var(--accent);
+  --md-footer-bg-color: var(--bg);
+  --md-footer-bg-color--dark: var(--bg);
+  --md-footer-fg-color: var(--text);
+  --md-footer-fg-color--light: var(--dim);
+  --md-footer-fg-color--lighter: var(--dim);
+
+  /* Code: plain text, with only variables, strings and comments tinted */
+  --md-code-bg-color: var(--bg);
+  --md-code-bg-color--light: var(--bg);
+  --md-code-bg-color--lighter: var(--bg);
+  --md-code-fg-color: var(--bright);
+  --md-code-hl-number-color: var(--bright);
+  --md-code-hl-operator-color: var(--dim);
+  --md-code-hl-punctuation-color: var(--dim);
+  --md-code-hl-name-color: var(--bright);
+  --md-code-hl-generic-color: var(--bright);
+  --md-code-hl-special-color: var(--accent);
+  --md-code-hl-variable-color: var(--accent);
+  --md-code-hl-string-color: var(--accent-soft);
+  --md-code-hl-keyword-color: var(--bright);
+  --md-code-hl-function-color: var(--bright);
+  --md-code-hl-constant-color: var(--bright);
+  --md-code-hl-comment-color: var(--dim);
+}
+
+/* ---------- Layout ---------- */
+html { font-size: 20px; }
+.md-grid { max-width: 1360px; }
+
+@media screen and (min-width: 76.25em) {
+  .md-content { max-width: 44rem; margin: 0 auto; }
+}
+
+/* ---------- Header ---------- */
+.md-header,
+.md-header--shadow {
+  border-bottom: 1px solid var(--line);
+  box-shadow: none;
+}
+
+.md-header__button.md-logo { padding: 0.4rem; }
+.md-header__button.md-logo img { height: 1.2rem; }
+.md-header__title { font-size: 0.75rem; }
+.md-header__topic { font-weight: 400; }
+
+/* ---------- Search ---------- */
+.md-search__input { font-size: 0.7rem; }
+.md-search__input:focus-visible { outline: none; } /* the box border shows focus */
+.md-search-result__meta { background: var(--bg); }
+
+@media screen and (min-width: 60em) {
+  .md-search__form,
+  .md-search__form:hover,
+  .md-search__output {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 0;
+  }
+
+  .md-search__output { top: 2.1rem; }
+
+  /* Shortcut hint */
+  .md-search__form::after {
+    content: "Ctrl K";
+    position: absolute;
+    top: 50%;
+    right: 0.5rem;
+    padding: 0.05rem 0.3rem;
+    border: 1px solid var(--line);
+    color: var(--dim);
+    font-size: 0.55rem;
+    line-height: 1.5;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  /* While searching */
+  [data-md-toggle="search"]:checked ~ .md-header .md-search__form {
+    border-color: var(--accent);
+    border-radius: 0;
+  }
+
+  [data-md-toggle="search"]:checked ~ .md-header .md-search__form::after { display: none; }
+}
+
+/* ---------- Navigation ---------- */
+.md-nav { font-size: 0.65rem; }
+.md-nav--secondary .md-nav__link { font-size: 0.6rem; }
+.md-nav__title { box-shadow: none !important; }
+
+@media screen and (min-width: 76.25em) {
+  /* The header already shows the site name */
+  .md-nav--primary > .md-nav__title { display: none; }
+
+  .md-nav--primary a.md-nav__link--active { position: relative; }
+
+  .md-nav--primary a.md-nav__link--active::before {
+    content: ">";
+    position: absolute;
+    left: -0.6rem;
+  }
+}
+
+/* ---------- Text ---------- */
+.md-typeset {
+  font-size: 0.7rem;
+  line-height: 1.65;
+}
+
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3,
+.md-typeset h4 {
+  color: var(--bright);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.md-typeset h1 { margin-bottom: 1.4rem; font-size: 1.1rem; }
+.md-typeset h2 { margin: 2.2rem 0 0.7rem; font-size: 0.85rem; }
+.md-typeset h3 { margin: 1.5rem 0 0.5rem; font-size: 0.72rem; }
+
+.md-typeset h1::before { content: "$ "; color: var(--accent); }
+.md-typeset h2::before { content: "# "; color: var(--accent); }
+
+.md-typeset hr { margin: 1.6rem 0; border-bottom: 1px solid var(--line); }
+
+.md-typeset a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+/* ---------- Code: long commands wrap, copying stays exact ---------- */
+.md-typeset pre > code {
+  padding: 0.6rem 2.2rem 0.6rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  font-size: 0.66rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.md-typeset :not(pre) > code {
+  padding: 0;
+  color: var(--bright);
+  font-size: 1em;
+}
+
+.md-typeset .md-code__button { color: var(--dim); }
+
+.md-typeset .md-code__button:hover,
+.md-typeset .md-code__button:focus-visible { color: var(--accent); }
+
+/* ---------- Tables, notes ---------- */
+.md-typeset table:not([class]) {
+  border: 1px solid var(--line);
+  border-radius: 0;
+  font-size: 0.65rem;
+}
+
+.md-typeset table:not([class]) th,
+.md-typeset table:not([class]) td { padding: 0.4rem 0.8rem; }
+
+.md-typeset table:not([class]) td { border-top-color: var(--line); }
+
+.md-typeset .admonition,
+.md-typeset details {
+  border: 1px solid var(--line);
+  border-radius: 0;
+  box-shadow: none;
+  font-size: 0.66rem;
+}
+
+/* ---------- Home page: start link and directory tree ---------- */
+.md-typeset .start {
+  margin: 1.6rem 0;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid var(--line);
+  color: var(--dim);
+}
+
+.md-typeset .start::before { content: "> "; color: var(--accent); }
+.md-typeset .start a { margin-right: 0.6rem; color: var(--bright); font-weight: 700; }
+.md-typeset .start a:hover { color: var(--accent); }
+
+.md-typeset .tree { margin-top: 1.8rem; }
+
+.md-typeset .tree > ul {
+  columns: 2 16rem;
+  column-gap: 2rem;
+  margin: 0;
+  list-style: none;
+}
+
+.md-typeset .tree li { margin: 0; }
+
+.md-typeset .tree > ul > li {
+  break-inside: avoid;
+  padding-bottom: 1.3rem;
+  color: var(--bright);
+  font-weight: 700;
+}
+
+.md-typeset .tree li ul { margin: 0.2rem 0 0; list-style: none; }
+.md-typeset .tree li li { font-weight: 400; }
+
+.md-typeset .tree li li::before {
+  content: "├─ ";
+  color: var(--dim);
+  white-space: pre;
+}
+
+.md-typeset .tree li li:last-child::before { content: "└─ "; }
+.md-typeset .tree li li a { color: var(--text); }
+.md-typeset .tree li li a:hover { color: var(--accent); }
+
+/* ---------- Footer and focus ---------- */
+.md-footer { border-top: 1px solid var(--line); }
+
+:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 2px;
+}
