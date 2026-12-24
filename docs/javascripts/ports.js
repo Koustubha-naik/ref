@@ -1,4 +1,4 @@
-// Ports page: type open ports or paste scan output to show only those ports.
+// Ports page: type ports or service names, or paste scan output, to filter the list.
 // The list is kept in this browser and never sent anywhere.
 const ports = document.querySelector(".ports");
 
@@ -17,7 +17,11 @@ if (ports) {
       .map(([, port, proto]) => ({ port: Number(port), proto }))
       .filter(({ port }) => valid(port));
   const fromScan = (text) => SCAN_FORMATS.flatMap((format) => read(text, format));
-  const fromList = (text) => read(text, /\b(\d+)(?:\/(tcp|udp))?\b/g);
+  const PORT = /\b(\d+)(?:\/(tcp|udp))?\b/g;
+  const fromList = (text) => read(text, PORT);
+  // Everything that is not a port number is a name to search for
+  const namesIn = (text) =>
+    text.toLowerCase().replace(PORT, " ").split(/[\s,;]+/).filter((word) => /[a-z]/.test(word));
 
   // "139, 445" -> [139, 445], "512-514" -> [512, 513, 514]
   const expand = (text) =>
@@ -34,15 +38,17 @@ if (ports) {
     ),
     rows: [...element.querySelectorAll("tbody tr")].map((row) => {
       const label = row.cells[0].textContent;
-      return { row, numbers: expand(label), udpOnly: label.includes("UDP") };
+      const group = element.querySelector("h2").textContent;
+      const name = `${row.cells[1].textContent} ${group}`.toLowerCase();
+      return { row, name, numbers: expand(label), udpOnly: label.includes("UDP") };
     }),
   }));
 
   const bar = document.createElement("div");
   bar.className = "ports-bar";
   bar.innerHTML = `
-    <textarea rows="1" spellcheck="false" aria-label="Open ports"
-      placeholder="Type open ports or paste Nmap output"></textarea>
+    <textarea rows="1" spellcheck="false" aria-label="Ports or service names"
+      placeholder="Port, service name or Nmap output"></textarea>
     <button type="button">Clear</button>
     <p role="status"></p>`;
   ports.prepend(bar);
@@ -50,22 +56,31 @@ if (ports) {
 
   const update = () => {
     const open = fromList(input.value);
-    const listed = new Set();
+    const names = namesIn(input.value);
+    const active = open.length + names.length > 0;
+    const matched = new Set();
 
     sections.forEach(({ element, tocLinks, rows }) => {
-      rows.forEach(({ row, numbers, udpOnly }) => {
-        const hits = open.filter(
-          ({ port, proto }) => numbers.includes(port) && !(udpOnly && proto === "tcp")
-        );
-        hits.forEach((hit) => listed.add(hit));
-        row.hidden = open.length > 0 && hits.length === 0;
+      rows.forEach(({ row, name, numbers, udpOnly }) => {
+        const hits = [
+          ...open.filter(
+            ({ port, proto }) => numbers.includes(port) && !(udpOnly && proto === "tcp")
+          ),
+          ...names.filter((word) => name.includes(word)),
+        ];
+        hits.forEach((hit) => matched.add(hit));
+        row.hidden = active && hits.length === 0;
       });
       element.hidden = rows.every(({ row }) => row.hidden);
       tocLinks.forEach((link) => { link.closest("li").hidden = element.hidden; });
     });
 
-    const other = open.filter((entry) => !listed.has(entry)).map(({ port }) => port);
-    status.textContent = other.length ? `Not in this list: ${[...new Set(other)].join(", ")}` : "";
+    const missing = [...open, ...names]
+      .filter((entry) => !matched.has(entry))
+      .map((entry) => entry.port ?? entry);
+    status.textContent = missing.length
+      ? `Not in this list: ${[...new Set(missing)].join(", ")}`
+      : "";
     clear.hidden = input.value === "";
     localStorage.setItem(KEY, input.value);
   };
@@ -75,13 +90,15 @@ if (ports) {
     const text = event.clipboardData.getData("text");
     const isPlainList = /^(\d+(\/(tcp|udp))?[\s,;]*)+$/.test(text.trim());
     const found = isPlainList ? fromList(text) : fromScan(text);
+    const isOneLine = !text.trim().includes("\n");
+    if (!found.length && isOneLine) return; // a name: paste it as typed
 
     event.preventDefault();
     const kept = input.value.slice(0, input.selectionStart) + " " + input.value.slice(input.selectionEnd);
-    const names = [...fromList(kept), ...found].map(({ port, proto }) =>
+    const list = [...fromList(kept), ...found].map(({ port, proto }) =>
       proto === "udp" ? `${port}/udp` : `${port}`
     );
-    input.value = [...new Set(names)].join(", ");
+    input.value = [...new Set([...namesIn(kept), ...list])].join(", ");
     update();
     if (!found.length) status.textContent = "No open ports found in that text";
   });
