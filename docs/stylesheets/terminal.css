@@ -299,6 +299,21 @@ html { font-size: 20px; }
 
 .md-typeset .ports-bar p:empty { display: none; }
 
+/* ---------- Buttons ---------- */
+.md-typeset .md-button {
+  padding: 0.2rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  color: var(--text);
+  font-weight: 400;
+}
+
+.md-typeset .md-button:is(:hover, :focus) {
+  border-color: var(--accent);
+  background: none;
+  color: var(--accent);
+}
+
 /* ---------- Home page: start link and directory tree ---------- */
 .md-typeset .start {
   margin: 1.6rem 0;

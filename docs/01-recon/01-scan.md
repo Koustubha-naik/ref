@@ -1,8 +1,16 @@
 ﻿# Scanning
 
+[Ports →](ports.md){ .md-button }
+
 ## Target manager
 
 Zsh helper to save and recall IPs — [script](https://raw.githubusercontent.com/Koustubha-naik/Random-scripts/refs/heads/main/target-manager.zsh)
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Koustubha-naik/Random-scripts/refs/heads/main/target-manager.zsh -o ~/.target-manager.zsh
+echo 'source ~/.target-manager.zsh' >> ~/.zshrc
+source ~/.zshrc
+```
 
 `set-target IP 10.10.10.10` / `target` / `untarget all` / `untarget IP`
 
@@ -33,5 +41,3 @@ sudo nmap -sU --top-ports 100 -oN udp.log $IP
 ```bash
 nmap -p- -A -T3 -oN thorough.log $IP
 ```
-
-Found open ports? Go to [Ports](ports.md).
