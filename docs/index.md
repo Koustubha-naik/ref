@@ -9,6 +9,7 @@ OSCP prep Cheatsheet .
 
 - Reconnaissance
     - [Scanning](01-recon/01-scan.md)
+    - [Ports](01-recon/ports.md)
     - [Files](01-recon/02-files.md)
     - [Remote](01-recon/03-remote.md)
     - [Network](01-recon/04-network.md)

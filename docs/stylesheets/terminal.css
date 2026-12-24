@@ -222,6 +222,83 @@ html { font-size: 20px; }
   font-size: 0.66rem;
 }
 
+/* ---------- Ports page: small groups with service icons ---------- */
+.md-typeset .ports h2 { margin: 1.8rem 0 0.4rem; }
+.md-typeset .ports h2 a { color: inherit; }
+.md-typeset .ports h2 a::after { content: " →"; color: var(--dim); }
+.md-typeset .ports h2 a:hover { color: var(--accent); }
+
+.md-typeset .ports .md-typeset__scrollwrap { margin: 0; }
+.md-typeset .ports .md-typeset__table { display: block; margin: 0; padding: 0; }
+
+.md-typeset .ports table:not([class]) {
+  display: table;
+  width: 100%;
+  border: 0;
+  table-layout: fixed;
+}
+
+.md-typeset .ports thead { display: none; } /* the columns explain themselves */
+
+.md-typeset .ports table:not([class]) td { padding: 0.28rem 0.5rem 0.28rem 0; }
+
+.md-typeset .ports td:first-child {
+  width: 30%;
+  color: var(--bright);
+  font-weight: 700;
+}
+
+/* Icons sit in their own gutter, so long names wrap beside them */
+.md-typeset .ports table:not([class]) td:last-child {
+  position: relative;
+  padding-left: 1.4rem;
+}
+
+.md-typeset .ports .twemoji {
+  position: absolute;
+  top: 0.4rem;
+  left: 0;
+  color: var(--accent);
+}
+
+/* Open-ports box (added by ports.js) */
+.ports-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 1.2rem;
+  border: 1px solid var(--line);
+}
+
+.ports-bar:focus-within { border-color: var(--accent); }
+.ports-bar::before { content: ">"; padding-left: 0.8rem; color: var(--accent); }
+
+.ports-bar textarea {
+  flex: 1;
+  min-width: 0;
+  padding: 0.5rem;
+  border: 0;
+  background: none;
+  color: var(--bright);
+  font: inherit;
+  outline: none;
+  resize: none;
+  field-sizing: content;
+}
+
+.ports-bar textarea::placeholder { color: var(--dim); }
+.ports-bar button { padding: 0.5rem 0.8rem; color: var(--dim); cursor: pointer; }
+.ports-bar button:hover { color: var(--accent); }
+
+.md-typeset .ports-bar p {
+  flex-basis: 100%;
+  margin: 0;
+  padding: 0 0.8rem 0.5rem;
+  color: var(--dim);
+}
+
+.md-typeset .ports-bar p:empty { display: none; }
+
 /* ---------- Home page: start link and directory tree ---------- */
 .md-typeset .start {
   margin: 1.6rem 0;

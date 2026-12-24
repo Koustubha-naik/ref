@@ -34,3 +34,4 @@ sudo nmap -sU --top-ports 100 -oN udp.log $IP
 nmap -p- -A -T3 -oN thorough.log $IP
 ```
 
+Found open ports? Go to [Ports](ports.md).
